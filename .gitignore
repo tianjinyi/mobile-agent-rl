@@ -1,0 +1,54 @@
+# Local source bundles and notes
+SPA.zip
+2505.20732v1.pdf
+paper_extracted.txt
+居丽叶的简历项目4：基于强化学习的手机智能助理.pdf
+SPA代码运行讲解.mp4
+
+# Large WebShop assets stored outside Git
+/webshop/
+/trajectories/
+/envs/webshop/data/
+/envs/webshop/search_index/
+*.zip
+*.mp4
+
+# Models and experiment outputs
+/ckpt/
+/ckt/
+/models/
+/records/
+/logs/
+/wandb/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+/eval_agent/configs/model/openai.json
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Bundled platform binary; install a matching driver locally if needed
+/envs/webshop/src/webshop/web_agent_site/envs/chromedriver
