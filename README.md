@@ -1,8 +1,21 @@
 # Mobile Agent RL
 
+## 目录
+
+- [项目性质](#项目性质)
+- [为什么做这个项目](#为什么做这个项目)
+- [Agent 在系统中的作用](#agent-在系统中的作用)
+- [我完成的复现与工程化工作](#我完成的复现与工程化工作)
+- [关键入口](#关键入口)
+- [快速开始](#快速开始)
+- [数据与模型](#数据与模型)
+- [项目结构](#项目结构)
+
 面向长链路 Agent 的强化学习复现实验：在 WebShop 交互环境中，用逐步进度归因（Stepwise Progress Attribution, SPA）缓解稀疏终局奖励带来的 credit assignment 问题。
 
-> 项目性质：本仓库是基于 [SPA-RL-Agent](https://github.com/WangHanLinHenry/SPA-RL-Agent) 的学习、复现与工程化实验，不是原论文的官方仓库，也不是已接入真实手机 GUI 的生产系统。上游代码与论文归原作者所有，许可证见 [LICENSE](LICENSE)；本地改动和边界见 [NOTICE.md](NOTICE.md)。
+## 项目性质
+
+本仓库是基于 [SPA-RL-Agent](https://github.com/WangHanLinHenry/SPA-RL-Agent) 的学习、复现与工程化实验。上游代码与论文归原作者所有，许可证见 [LICENSE](https://github.com/tianjinyi/mobile-agent-rl/blob/main/LICENSE)；本地改动和边界见 [NOTICE.md](https://github.com/tianjinyi/mobile-agent-rl/blob/main/NOTICE.md)。
 
 ![SPA-RL framework](assets/spa_rl_framework.png)
 
@@ -43,7 +56,9 @@ Planner 根据目标、历史轨迹和当前 observation 生成下一步动作�
 - 将 PPO 输入整理为逐样本扁平 JSON，便于训练器直接消费；
 - 调整小显存实验配置，并保留样例轨迹用于检查数据流。
 
-关键入口：
+面试时对以上工作的完整讲解、代码证据和常见追问见 [面试问答稿](docs/INTERVIEW_QA.md)。
+
+## 关键入口
 
 | 阶段 | 入口 | 产物 |
 |---|---|---|
@@ -56,7 +71,7 @@ Planner 根据目标、历史轨迹和当前 observation 生成下一步动作�
 
 ## 快速开始
 
-推荐环境为 Linux、CUDA GPU、Python 3.9/3.10。完整训练需要下载模型和 WebShop 数据，不适合在普通笔记本上直接运行。
+推荐环境为 Linux、CUDA GPU、Python 3.9/3.10。完整训练需要下载模型和 WebShop 数据。
 
 ```bash
 conda create -n spa python=3.9 -y
@@ -104,20 +119,6 @@ WebShop 原始数据、搜索索引、模型权重、完整训练日志和视频
 - 搜索索引压缩包约 2.8 GB；
 - 模型权重需要按各基础模型的许可证单独下载；
 - 本地演示视频超过 GitHub 普通文件上限。
-- 原实验包中的 OpenAI 配置含本地凭据，因此整体排除；如需启用对应 Agent，请自行使用环境变量或本地忽略配置。
-
-下载方法沿用 [上游项目说明](https://github.com/WangHanLinHenry/SPA-RL-Agent#setup)。仓库仅保留代码和少量脱敏样例。
-
-## 实验结论与边界
-
-本仓库验证的重点是训练链路与数据流，而不是声称已经交付真实手机控制产品。
-
-- 当前代码环境是文本化 WebShop，不直接读取手机截图或操作 Android/iOS；
-- 将其迁移到手机 GUI Agent，需要额外的视觉理解、UI grounding、执行器、安全确认与失败恢复模块；
-- 项目材料中记录的业务指标没有附带可独立复算的完整日志，因此不在本 README 中作为已验证结果引用；
-- 代码默认使用 Llama-3.2-3B 系列路径；项目构想中的 Qwen3-8B 版本需要重新适配和复现实验。
-
-更完整的设计判断、踩坑与手机 Agent 映射见 [docs/EXPERIMENT_NOTES.md](docs/EXPERIMENT_NOTES.md)。
 
 ## 项目结构
 
@@ -131,13 +132,5 @@ WebShop 原始数据、搜索索引、模型权重、完整训练日志和视频
 ├── eval/              # WebShop / ALFWorld / VirtualHome 评测脚本
 ├── envs/webshop/      # WebShop 环境代码
 ├── fastchat/          # 本地模型服务依赖代码
-└── docs/              # 实验说明与边界
+└── docs/              # 实验说明与面试问答
 ```
-
-## 参考与致谢
-
-- Hanlin Wang et al., [SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution](https://arxiv.org/abs/2505.20732), 2025.
-- [SPA-RL-Agent](https://github.com/WangHanLinHenry/SPA-RL-Agent)
-- [WebShop](https://github.com/princeton-nlp/WebShop)
-
-如果引用 SPA-RL 方法或复用上游实现，请使用原论文给出的 citation。
