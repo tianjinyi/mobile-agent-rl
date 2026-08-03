@@ -2,7 +2,6 @@
 
 面向长链路 Agent 的强化学习复现实验：在 WebShop 交互环境中，用逐步进度归因（Stepwise Progress Attribution, SPA）缓解稀疏终局奖励带来的 credit assignment 问题。
 
-> 项目性质：本仓库是基于 [SPA-RL-Agent](https://github.com/WangHanLinHenry/SPA-RL-Agent) 的学习、复现与工程化实验，不是原论文的官方仓库，也不是已接入真实手机 GUI 的生产系统。上游代码与论文归原作者所有，许可证见 [LICENSE](LICENSE)；本地改动和边界见 [NOTICE.md](NOTICE.md)。
 
 ![SPA-RL framework](assets/spa_rl_framework.png)
 
